@@ -1,7 +1,7 @@
 #include <LR/Engine.hpp>
 
 int main() {
-	LR::Engine engine = LR::Engine(LR::Core::API_TYPE::VULKAN);
+	LR::Engine engine = LR::Engine(LR::Core::API_TYPE::HEADLESS);
 	engine.CreateWindow(glm::vec2(850, 800), "");
 
 	std::shared_ptr<LR::Shader> shader = engine.LoadShader("../../Engine/shaders/shader.spv");
@@ -28,12 +28,12 @@ int main() {
 	subScene.AddGameObject(obj);			// Eventually AddGameObject() to a Scene?
 
 	std::shared_ptr<LR::Components::Transform> transform = obj.AddComponent<LR::Components::Transform>();
+	std::shared_ptr<LR::Components::Transform> transform_ = obj.AddComponent<LR::Components::Transform>();
 	transform->Position = glm::vec3(1, 0, 0);
 
 	// TODO: Currently only 1 component architecture can exist, fix
 	// TODO: Vulkan buffer pre-write buffer thingies
-	std::shared_ptr<LR::Components::Transform> transform_ = obj.GetComponent<LR::Components::Transform>();
-	LR::Core::Debug::Log(std::format("Position Value ->\t{}", transform_->Position.x));
+	LR::Core::Debug::Log(std::format("{}", transform->Position.x), "Transform Position");
 
 	while (engine.IsActive()) {
 		engine.Draw(subScene);

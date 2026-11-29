@@ -11,6 +11,9 @@ namespace LR {
 		switch (API) {
 		case Core::API_TYPE::VULKAN:
 			throw std::runtime_error("Vulkan shaders require the Renderer to be passed with.");
+		case Core::API_TYPE::HEADLESS:
+			Core::Debug::LogError("Mesh can't be loaded when run as Headless.");
+			return;
 		default:
 			throw std::runtime_error("Invalid/Unsupported graphics API selected for LRMesh.");
 		}
@@ -23,6 +26,11 @@ namespace LR {
 		case Core::API_TYPE::VULKAN:
 			m_Mesh = new VulkanMesh(api, Vertices, Indicies);
 			break;
+
+		case Core::API_TYPE::HEADLESS:
+			Core::Debug::LogError("Mesh can't be loaded when run as Headless.");
+			return;
+
 		default:
 			throw std::runtime_error("Invalid/Unsupported graphics API selected for LRMesh.");
 		}

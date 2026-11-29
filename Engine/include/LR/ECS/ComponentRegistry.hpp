@@ -29,7 +29,7 @@ namespace LR {
             uint64_t id = m_NextID;
             m_NextID <<= 1;
             m_CachedComponentIDs[normalizedName] = id;
-            Core::Debug::Log(std::format("Caching Component ->\tName: {}\t\tID: {}", ComponentRegistry::NormalizeName(normalizedName), id));
+            Core::Debug::Log(std::format("Name: {}\t\tID: {}", ComponentRegistry::NormalizeName(normalizedName), id), "Caching Component");
 
             return id;
         }
@@ -91,6 +91,10 @@ namespace LR {
 
             // Just for testing, TODO: Error handling
             ECSArchitectureData data = m_CachedComponents[arcid];
+            if (data.Storage.size() <= index) {
+                return nullptr;
+            }
+
             return std::dynamic_pointer_cast<T>(data.Storage[index]);
         }
 

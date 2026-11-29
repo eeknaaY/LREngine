@@ -9,7 +9,8 @@ namespace LR::Core {
 	class Debug {
 	public:
 		static void Log(const std::string_view& message, const std::string_view& title = "");
-		static void LogError(const std::string_view& message, const std::string_view& title = "");
+		static void LogMinor(const std::string_view& message, const std::string_view& title = "Minor Error ->");
+		static void LogError(const std::string_view& message, const std::string_view& title = "Major Error ->");
 	};
 }
 

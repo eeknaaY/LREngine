@@ -9,17 +9,30 @@ namespace LR::Core {
 			return;
 		}
 
-		std::cout << std::left << std::setw(20) << title << message << "\n";
+		std::string Title = std::string(title) + " ->\t\t";
+
+		std::cout << Title << message << "\n";
+	}
+
+	void Debug::LogMinor(const std::string_view& message, const std::string_view& title) {
+		std::string yellowText = "\033[33m" + std::string(message) + "\033[0m\n";
+		std::string yellowTitle = "\033[33m" + std::string(title) + "\033[0m\t\t\t";
+		if (title.size() == 0) {
+			std::cout << yellowText;
+			return;
+		}
+
+		std::cout << yellowTitle << yellowText;
 	}
 
 	void Debug::LogError(const std::string_view& message, const std::string_view& title) {
-		std::string redText = "\033[31mError: " + std::string(message) + "\033[0m\n";
-		std::string redTitle = "\033[31mError: " + std::string(title) + "\033[0m\n";
+		std::string redText = "\033[31m" + std::string(message) + "\033[0m\n";
+		std::string redTitle = "\033[31m" + std::string(title) + "\033[0m\t\t\t";
 		if (title.size() == 0) {
 			std::cout << redText;
 			return;
 		}
 
-		std::cout << std::left << std::setw(20) << redTitle << redText;
+		std::cout << redTitle << redText;
 	}
 }

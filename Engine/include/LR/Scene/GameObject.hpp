@@ -16,6 +16,11 @@ namespace LR {
 
 		template <typename T> requires std::derived_from<T, Components::Component>
 		std::shared_ptr<T> AddComponent() {
+			if (GetComponent<T>()) {
+				Core::Debug::LogMinor("Attempted to add component which gameobject already has.");
+				return nullptr;
+			}
+
 			return m_EntityManager.AddComponent<T>(m_Entity);
 		}
 
