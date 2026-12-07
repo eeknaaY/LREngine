@@ -3,11 +3,10 @@
 
 #include "Settings.hpp"
 #include "Debug.hpp"
+#include "EventSystem/EventHandler.hpp"
 
-namespace LR {
-	namespace Core {
+namespace LR::Core {
 
-	}
 }
 
 #endif

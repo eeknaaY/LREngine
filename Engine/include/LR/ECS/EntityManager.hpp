@@ -11,10 +11,12 @@ namespace LR {
 	class EntityManager {
 	public:
 		template <typename T> requires std::derived_from<T, Components::Component>
-		std::shared_ptr<T> AddComponent(Entity& entity) {
+		ComponentPointer<T> AddComponent(Entity& entity) {
+			entity.AddComponent(ComponentRegistry::NormalizeName(typeid(T).name()));
+			entity.SetArchitectureID(m_ComponentRegistry.CalculateArchitectureID(entity));
+
 			if (entity.GetIndex() == UINT64_MAX) {
-				entity.AddComponent(ComponentRegistry::NormalizeName(typeid(T).name()));
-				entity.SetArchitectureID(m_ComponentRegistry.CalculateArchitectureID(entity));
+
 			} else {
 				// Object has been initialized, need to remove it from the other architecture.
 			}
@@ -23,14 +25,14 @@ namespace LR {
 		}
 
 		template <typename T> requires std::derived_from<T, Components::Component>
-		std::shared_ptr<T> GetComponent(Entity& entity) {
+		ComponentPointer<T> GetComponent(Entity& entity) {
 			return m_ComponentRegistry.GetComponent<T>(entity);
 		}
 
 		
 
-		private:
-			ComponentRegistry m_ComponentRegistry;
+	private:
+		ComponentRegistry m_ComponentRegistry;
 	};
 }
 

@@ -15,17 +15,12 @@ namespace LR {
 		void SetMesh(const std::shared_ptr<Mesh>& shader);
 
 		template <typename T> requires std::derived_from<T, Components::Component>
-		std::shared_ptr<T> AddComponent() {
-			if (GetComponent<T>()) {
-				Core::Debug::LogMinor("Attempted to add component which gameobject already has.");
-				return nullptr;
-			}
-
+		ComponentPointer<T> AddComponent() {
 			return m_EntityManager.AddComponent<T>(m_Entity);
 		}
 
 		template <typename T> requires std::derived_from<T, Components::Component>
-		std::shared_ptr<T> GetComponent() {
+		ComponentPointer<T> GetComponent() {
 			return m_EntityManager.GetComponent<T>(m_Entity);
 		}
 

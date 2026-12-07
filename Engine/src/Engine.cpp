@@ -86,11 +86,11 @@ std::shared_ptr<Shader> Engine::LoadShader(const char* path) {
 	// For now return the shader if its already loaded, TODO: You should be able to create new instances of the same shader, will have to return a list of ptrs.
 	shader = Shader::GetShader(fileName);
 	if (shader) {
-		Core::Debug::Log(std::format("Retrieving Cached Shader ->\t{}", fileName));
+		Core::Debug::Log(std::format("{}", fileName), "Retrieving Cached Shader");
 		return shader;
 	}
 	else {
-		Core::Debug::Log(std::format("Loading Shader ->\t{}", fileName));
+		Core::Debug::Log(std::format("{}", fileName), "Loading Shader");
 	}
 
 	switch (apiType) {

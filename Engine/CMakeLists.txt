@@ -113,8 +113,7 @@ add_library(imgui STATIC
     "${imgui_SOURCE_DIR}/backends/imgui_impl_sdl3.cpp"
 
     # Vulkan renderer backend
-    "${imgui_SOURCE_DIR}/backends/imgui_impl_vulkan.cpp"
-)
+    "${imgui_SOURCE_DIR}/backends/imgui_impl_vulkan.cpp")
 
 target_include_directories(imgui PUBLIC
     "${imgui_SOURCE_DIR}"
@@ -151,8 +150,7 @@ file(GLOB_RECURSE PROJECT_SOURCES CONFIGURE_DEPENDS
 
 add_library(LREngine SHARED
     ${PROJECT_SOURCES}
-    ${PROJECT_HEADERS}
-)
+    ${PROJECT_HEADERS})
 
 target_include_directories(LREngine
     PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include"

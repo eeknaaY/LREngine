@@ -23,7 +23,7 @@ namespace LR {
 		if (GetShader(shader->FileName)) return;
 
 		m_LoadedShaders.insert(shader);
-		Core::Debug::Log(std::format("Caching Shader ->\t{}", shader->FileName));
+		Core::Debug::Log(std::format("{}", shader->FileName), "Caching Shader");
 	}
 
 	std::shared_ptr<Shader> Shader::GetShader(const char* fileName)

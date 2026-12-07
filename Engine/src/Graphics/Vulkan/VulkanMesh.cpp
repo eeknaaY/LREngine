@@ -91,6 +91,7 @@ namespace LR {
 		}
 
 		Core::Debug::LogError("Unable to find suitable memory type.");
+		return 0;
 	}
 		
 }

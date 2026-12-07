@@ -11,7 +11,7 @@ namespace LR::Core {
 
 		std::string Title = std::string(title) + " ->\t\t";
 
-		std::cout << Title << message << "\n";
+		std::cout << Title << std::setw(20) << message << "\n";
 	}
 
 	void Debug::LogMinor(const std::string_view& message, const std::string_view& title) {
@@ -22,7 +22,7 @@ namespace LR::Core {
 			return;
 		}
 
-		std::cout << yellowTitle << yellowText;
+		std::cout << yellowTitle << std::setw(20) << yellowText;
 	}
 
 	void Debug::LogError(const std::string_view& message, const std::string_view& title) {
@@ -33,6 +33,6 @@ namespace LR::Core {
 			return;
 		}
 
-		std::cout << redTitle << redText;
+		std::cout << redTitle << std::setw(20) << redText;
 	}
 }
