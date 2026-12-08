@@ -9,14 +9,13 @@
 namespace LR::Components {
 	class ComponentStorage {
 	public:
-		ComponentStorage(const size_t& componentsize, const uint64_t& componentID);
+		ComponentStorage(const size_t& componentsize, const uint64_t startingAllocationCount, const uint64_t& componentID);
 		~ComponentStorage();
 
 		template <typename T> requires std::derived_from<T, Components::Component>
 		T* GetFromIndex(uint64_t index) {
 			void* ptr = static_cast<std::byte*>(m_Storage) + index * m_IndividualSize;
 			return static_cast<T*>(ptr);
-			//return ::LR::ComponentPointer<T>(this,  index * m_IndividualSize);
 		}
 
 		template <typename T> requires std::derived_from<T, Components::Component>

@@ -51,10 +51,10 @@ namespace LR {
             m_MaximumObjects = 16;
             if (it != _Storage.end()) {
                 size_t index = std::distance(_Storage.begin(), it);
-                _Storage.emplace(it, componentSize * m_MaximumObjects, componentID);
+                _Storage.emplace(it, componentSize, m_MaximumObjects, componentID);
             }
             else {
-                _Storage.emplace_back(componentSize * m_MaximumObjects, componentID);
+                _Storage.emplace_back(componentSize, m_MaximumObjects, componentID);
             }
 
         }
@@ -67,6 +67,7 @@ namespace LR {
             }
 
             if (m_CurrentObjects >= m_MaximumObjects) {
+                m_MaximumObjects *= 2;
                 for (Components::ComponentStorage& storage : _Storage) {
                     storage.AllocateMemory(storage.GetTotalSize() * 2);
                 }
