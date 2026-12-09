@@ -29,7 +29,18 @@ namespace LR {
 			return m_ComponentRegistry.GetComponent<T>(entity);
 		}
 
-		
+		template <typename T> requires std::derived_from<T, Components::Component>
+		bool RemoveComponent(Entity& entity) {
+			entity.RemoveComponent(ComponentRegistry::NormalizeName(typeid(T).name()));
+			entity.SetArchitectureID(m_ComponentRegistry.CalculateArchitectureID(entity));
+
+			uint64_t newIndex = m_ComponentRegistry.RemoveComponent<T>(entity);
+			if (newIndex == UINT64_MAX) return false;
+
+			entity.SetIndex(newIndex);
+
+			return true;
+		}
 
 	private:
 		ComponentRegistry m_ComponentRegistry;

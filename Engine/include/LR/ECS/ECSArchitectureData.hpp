@@ -86,6 +86,14 @@ namespace LR {
             return _Storage[vectorindex].GetFromIndex<T>(index);
         }
 
+        void* GetFromIndex(uint64_t vectorindex, uint64_t index) {
+            if (index > m_MaximumObjects) {
+                ::LR::Core::Debug::LogError("Attempted to index outside of ComponentStorage");
+            }
+
+            return _Storage[vectorindex].GetFromIndex(index);
+        }
+
         template <typename T> requires std::derived_from<T, Components::Component>
         std::span<T> GetAll(uint64_t vectorindex) {
             return _Storage[vectorindex].GetAll<T>();

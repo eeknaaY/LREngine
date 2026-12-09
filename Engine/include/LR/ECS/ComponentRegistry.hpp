@@ -35,6 +35,10 @@ namespace LR {
         uint64_t LocalArchitectureIDIndex(uint64_t arcID, uint64_t componentID);
 
         ECSArchitectureData* GetArchitectureData(uint64_t arcid);
+        ECSArchitectureData* CreateArchitectureData(uint64_t arcid);
+
+        // Returns index of new position.
+        uint64_t MoveComponents(Entity& entity, uint64_t fromarc, uint64_t toarc);
 
         template <typename T> requires std::derived_from<T, Components::Component>
         ComponentPointer<T> AddComponent(Entity& entity) {
@@ -45,53 +49,39 @@ namespace LR {
             uint64_t componentID = GetComponentID<T>();
             m_ComponentSizes[componentID] = sizeof(T);
 
-            int componentArcID = LocalArchitectureIDIndex(arcid, componentID);
             ECSArchitectureData* data = GetArchitectureData(arcid);
 
             if (!data) {
-                // need to create architecturedata
-                ECSArchitectureData newData = ECSArchitectureData(arcid);
-                uint64_t arcidcopy = arcid;
-                while (arcidcopy) {
-                    uint64_t bit = arcidcopy & -arcidcopy;
-
-                    newData.Register(m_ComponentSizes[bit], bit);
-
-                    arcidcopy &= arcidcopy - 1;
-                }
-
-                m_CachedComponents.insert_or_assign(
-                    arcid,
-                    ECSArchitectureData(std::move(newData))
-                );
-
-                data = GetArchitectureData(arcid);
+                data = CreateArchitectureData(arcid);
             }
-
             
-            uint64_t freeIndex = data->GetFreeIndex();
             uint64_t oldArcid = arcid & ~componentID;
-            ECSArchitectureData* oldData = GetArchitectureData(oldArcid);
-            if (oldData) {
-                for (int i = 0; i < oldData->_Storage.size(); i++) {
-                    uint64_t _componentID = oldData->_Storage[i].ComponentID;
-                    data->SetStorageValue(_componentID, freeIndex, oldData->GetFromIndex<T>(LocalArchitectureIDIndex(oldArcid, _componentID), entity.GetIndex()));
-                }
-            }
 
-            data->SetStorageValue(componentID, freeIndex, &obj);
+            uint64_t newIndex = MoveComponents(entity, oldArcid, arcid);
+            if (newIndex == UINT64_MAX) return ComponentPointer<T>();
 
 
+            data->SetStorageValue(componentID, newIndex, &obj);
 
-            entity.SetIndex(freeIndex);
+            Core::Debug::Log(std::format("{}", typeid(T).name()), "Added Component");
+
+            entity.SetIndex(newIndex);
             uint64_t vectorindex = LocalArchitectureIDIndex(arcid, componentID);
-            return ComponentPointer<T>(&data->_Storage[vectorindex], freeIndex);
+            return ComponentPointer<T>(&data->_Storage[vectorindex], newIndex * sizeof(T));
         }
 
         template <typename T> requires std::derived_from<T, Components::Component>
-        void RemoveComponent(Entity& entity){
-            // Move other components
-            // Free indexe
+        uint64_t RemoveComponent(Entity& entity){
+            uint64_t toarc = entity.GetArchitectureID();
+            uint64_t fromarc = toarc & GetComponentID<T>();
+
+            uint64_t newIndex = MoveComponents(entity, fromarc, toarc);
+
+            ECSArchitectureData* data = GetArchitectureData(toarc);
+            data->Free(entity.GetIndex());
+
+            Core::Debug::Log(std::format("{}", typeid(T).name()), "Removed Component");
+            return newIndex;
         }
 
         template <typename T> requires std::derived_from<T, Components::Component>
@@ -100,10 +90,12 @@ namespace LR {
             uint64_t index = entity.GetIndex();
             uint64_t componentID = GetComponentID<T>();
 
+            if (!(arcid & componentID)) return ComponentPointer<T>();
+
             // Just for testing, TODO: Error handling
             ECSArchitectureData* data = GetArchitectureData(arcid);
 
-            return ComponentPointer<T>(&data->_Storage[LocalArchitectureIDIndex(arcid, componentID)], index);
+            return ComponentPointer<T>(&data->_Storage[LocalArchitectureIDIndex(arcid, componentID)], index * sizeof(T));
         }
 
     private:

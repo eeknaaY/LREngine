@@ -24,6 +24,11 @@ namespace LR {
 			return m_EntityManager.GetComponent<T>(m_Entity);
 		}
 
+		template <typename T> requires std::derived_from<T, Components::Component>
+		bool RemoveComponent() {
+			return m_EntityManager.RemoveComponent<T>(m_Entity);
+		}
+
 		std::shared_ptr<Shader> GetShader();
 		std::shared_ptr<Mesh> GetMesh();
 

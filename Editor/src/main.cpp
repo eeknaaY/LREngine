@@ -25,20 +25,15 @@ int main() {
 
 	obj.SetMesh(mesh);
 	LR::ComponentPointer<LR::Components::Transform> t = obj.AddComponent<LR::Components::Transform>();
-	//LR::ComponentPointer<LR::Components::Texture> te = obj.AddComponent<LR::Components::Texture>();
+	LR::ComponentPointer<LR::Components::Texture> te = obj.AddComponent<LR::Components::Texture>();
+
+	// TODO: RemoveComponent makes the componentpointers dangling, fix.
+	obj.RemoveComponent<LR::Components::Texture>();
 	t->Position.x = 100.45f;
 
 
-	LR::ComponentPointer<LR::Components::Transform> _t = obj.GetComponent<LR::Components::Transform>();
-	//LR::ComponentPointer<LR::Components::Texture> _te = obj.GetComponent<LR::Components::Texture>();
-	if (t) LR::Core::Debug::Log("Component Loaded");
 
-	for (int i = 0; i < 32; i++) {
-		LR::GameObject _ = LR::GameObject();
-		_.AddComponent<LR::Components::Transform>();
-	}
-
-	LR::Core::Debug::Log(std::format("{}", t->Position.x), "Cached Position");
+	if (!obj.GetComponent<LR::Components::Texture>()) LR::Core::Debug::Log("Component Not Loaded (Destroyed probably)");
 
 	LR::SubScene subScene = LR::SubScene();
 	subScene.AddGameObject(obj);			// Eventually AddGameObject() to a Scene?

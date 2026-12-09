@@ -18,6 +18,11 @@ namespace LR::Components {
 			return static_cast<T*>(ptr);
 		}
 
+		void* GetFromIndex(uint64_t index) {
+			void* ptr = static_cast<std::byte*>(m_Storage) + index * m_IndividualSize;
+			return ptr;
+		}
+
 		template <typename T> requires std::derived_from<T, Components::Component>
 		std::span<T> GetAll() {
 			T* data = static_cast<T*>(m_Storage);

@@ -12,6 +12,10 @@ namespace LR {
 	template <typename T> requires std::derived_from<T, Components::Component>
 	class ComponentPointer {
 	public:
+		ComponentPointer() {
+			
+		}
+
 		ComponentPointer(Components::ComponentStorage* storageptr, size_t offset) {
 			m_Storage = storageptr;
 			m_Offset = offset;
@@ -25,13 +29,20 @@ namespace LR {
 			return GetPtr() != nullptr;
 		}
 
+		void Nullify(){
+			m_Storage = nullptr;
+			m_Offset = 0;
+		}
+
 	private:
 		T* GetPtr() const {
-			void* raw = static_cast<std::byte*>(m_Storage->GetRawPtr());
+			if (!m_Storage) return nullptr;
+
+			void* raw = static_cast<std::byte*>(m_Storage->GetRawPtr()) + m_Offset;
 			return static_cast<T*>(raw);
 		}
 
-		Components::ComponentStorage* m_Storage;
+		Components::ComponentStorage* m_Storage = nullptr;
 		size_t m_Offset = 0;
 	};
 }

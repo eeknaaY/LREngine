@@ -15,6 +15,14 @@ namespace LR {
 			m_Components.push_back(normalizedName);
 		}
 
+		void RemoveComponent(const std::string& valToRemove) {
+			auto it = std::find_if(m_Components.begin(), m_Components.end(), [valToRemove](std::string& val) {
+				return val == valToRemove;
+			});
+
+			if (it != m_Components.end()) m_Components.erase(it);
+		}
+
 		uint64_t GetArchitectureID() const { return m_ArchitectureID; }
 		void SetArchitectureID(uint64_t val) { m_ArchitectureID = val; }
 
