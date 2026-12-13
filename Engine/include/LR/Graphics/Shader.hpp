@@ -12,7 +12,7 @@
 
 namespace LR{
 
-	class Shader {
+	class LR_API Shader {
 	public:
 		Shader() = default;
 		Shader(Core::API_TYPE Type, const char* path);

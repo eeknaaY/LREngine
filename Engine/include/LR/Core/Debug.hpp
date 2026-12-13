@@ -5,8 +5,10 @@
 #include <string_view>
 #include <format>
 
+#include "Export.hpp"
+
 namespace LR::Core {
-	class Debug {
+	class LR_API Debug {
 	public:
 		static void Log(const std::string_view& message, const std::string_view& title = "");
 		static void LogMinor(const std::string_view& message, const std::string_view& title = "Minor Error ->");

@@ -2,51 +2,38 @@
 #define LRCOMPONENTPOINTER_HPP
 
 #include <concepts>
+#include "../Core/Export.hpp"
 
 namespace LR {
+	// Forward Decl.
 	namespace Components {
 		class Component;
-		class ComponentStorage;
 	}
+	class GameObject;
+	//
 
 	template <typename T> requires std::derived_from<T, Components::Component>
 	class ComponentPointer {
 	public:
-		ComponentPointer() {
-			
-		}
-
-		ComponentPointer(Components::ComponentStorage* storageptr, size_t offset) {
-			m_Storage = storageptr;
-			m_Offset = offset;
-		}
+		ComponentPointer();
+		ComponentPointer(GameObject* obj);
+		ComponentPointer(GameObject* obj, T* ptr);
 
 		T* operator->() {
 			return GetPtr();
 		}
 
-		explicit operator bool() const {
+		explicit operator bool() {
 			return GetPtr() != nullptr;
 		}
 
-		void Nullify(){
-			m_Storage = nullptr;
-			m_Offset = 0;
-		}
-
 	private:
-		T* GetPtr() const {
-			if (!m_Storage) return nullptr;
+		T* GetPtr();
 
-			void* raw = static_cast<std::byte*>(m_Storage->GetRawPtr()) + m_Offset;
-			return static_cast<T*>(raw);
-		}
-
-		Components::ComponentStorage* m_Storage = nullptr;
-		size_t m_Offset = 0;
+		uint64_t m_ComponentChangeID = 0;
+		T* m_CachedPointer = nullptr;
+		GameObject* m_GameObject = nullptr;
 	};
 }
-
-#include "../../../src/ECS/ComponentPointer.cpp"
 
 #endif

@@ -26,22 +26,23 @@ namespace LR {
             std::string name = typeid(T).name();
             return GetComponentID(name);
         }
-        uint64_t GetComponentID(const std::string& name);
-        uint64_t GetComponentID(const std::vector<std::string>& names);
 
-        static std::string NormalizeName(const std::string& str);
+        LR_API uint64_t GetComponentID(const std::string& name);
+        LR_API uint64_t GetComponentID(const std::vector<std::string>& names);
 
-        uint64_t CalculateArchitectureID(const Entity& entity);
-        uint64_t LocalArchitectureIDIndex(uint64_t arcID, uint64_t componentID);
+        LR_API static std::string NormalizeName(const std::string& str);
 
-        ECSArchitectureData* GetArchitectureData(uint64_t arcid);
-        ECSArchitectureData* CreateArchitectureData(uint64_t arcid);
+        LR_API uint64_t CalculateArchitectureID(const Entity& entity);
+        LR_API uint64_t LocalArchitectureIDIndex(uint64_t arcID, uint64_t componentID);
+
+        LR_API ECSArchitectureData* GetArchitectureData(uint64_t arcid);
+        LR_API ECSArchitectureData* CreateArchitectureData(uint64_t arcid);
 
         // Returns index of new position.
-        uint64_t MoveComponents(Entity& entity, uint64_t fromarc, uint64_t toarc);
+        LR_API uint64_t MoveComponents(Entity& entity, uint64_t fromarc, uint64_t toarc);
 
         template <typename T> requires std::derived_from<T, Components::Component>
-        ComponentPointer<T> AddComponent(Entity& entity) {
+        T* AddComponent(Entity& entity) {
             T obj = T();
 
             uint64_t arcid = entity.GetArchitectureID();
@@ -58,7 +59,7 @@ namespace LR {
             uint64_t oldArcid = arcid & ~componentID;
 
             uint64_t newIndex = MoveComponents(entity, oldArcid, arcid);
-            if (newIndex == UINT64_MAX) return ComponentPointer<T>();
+            if (newIndex == UINT64_MAX) return nullptr;
 
 
             data->SetStorageValue(componentID, newIndex, &obj);
@@ -66,14 +67,14 @@ namespace LR {
             Core::Debug::Log(std::format("{}", typeid(T).name()), "Added Component");
 
             entity.SetIndex(newIndex);
-            uint64_t vectorindex = LocalArchitectureIDIndex(arcid, componentID);
-            return ComponentPointer<T>(&data->_Storage[vectorindex], newIndex * sizeof(T));
+            void* compData = data->GetFromIndex(LocalArchitectureIDIndex(arcid, componentID), newIndex);
+            return reinterpret_cast<T*>(compData);
         }
 
         template <typename T> requires std::derived_from<T, Components::Component>
         uint64_t RemoveComponent(Entity& entity){
             uint64_t toarc = entity.GetArchitectureID();
-            uint64_t fromarc = toarc & GetComponentID<T>();
+            uint64_t fromarc = toarc | GetComponentID<T>();
 
             uint64_t newIndex = MoveComponents(entity, fromarc, toarc);
 
@@ -85,17 +86,19 @@ namespace LR {
         }
 
         template <typename T> requires std::derived_from<T, Components::Component>
-        ComponentPointer<T> GetComponent(Entity& entity) {
+        T* GetRawComponent(Entity& entity) {
             uint64_t arcid = entity.GetArchitectureID();
             uint64_t index = entity.GetIndex();
             uint64_t componentID = GetComponentID<T>();
 
-            if (!(arcid & componentID)) return ComponentPointer<T>();
+            if (!(arcid & componentID)) return nullptr;
 
             // Just for testing, TODO: Error handling
             ECSArchitectureData* data = GetArchitectureData(arcid);
+            if (!data) return nullptr;
 
-            return ComponentPointer<T>(&data->_Storage[LocalArchitectureIDIndex(arcid, componentID)], index * sizeof(T));
+            void* compData = data->GetFromIndex(LocalArchitectureIDIndex(arcid, componentID), index);
+            return reinterpret_cast<T*>(compData);
         }
 
     private:

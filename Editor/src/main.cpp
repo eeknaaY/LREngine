@@ -24,22 +24,19 @@ int main() {
 	std::shared_ptr<LR::Mesh> mesh = engine.LoadMesh(vertices, indices);
 
 	obj.SetMesh(mesh);
-	LR::ComponentPointer<LR::Components::Transform> t = obj.AddComponent<LR::Components::Transform>();
-	LR::ComponentPointer<LR::Components::Texture> te = obj.AddComponent<LR::Components::Texture>();
 
-	// TODO: RemoveComponent makes the componentpointers dangling, fix.
-	obj.RemoveComponent<LR::Components::Texture>();
-	t->Position.x = 100.45f;
+	auto transform = obj.AddComponent<LR::Components::Transform>();
+	auto texture = obj.AddComponent<LR::Components::Texture>();
 
-
+	auto transform2 = obj.GetComponent<LR::Components::Transform>();
+	auto texture2 = obj.GetComponent<LR::Components::Texture>();
 
 	if (!obj.GetComponent<LR::Components::Texture>()) LR::Core::Debug::Log("Component Not Loaded (Destroyed probably)");
 
 	LR::SubScene subScene = LR::SubScene();
 	subScene.AddGameObject(obj);			// Eventually AddGameObject() to a Scene?
-
 	
-
+	// TODO: ComponentStorage isnt freeing memory on destroy (mem leak)
 	// TODO: Vulkan buffer pre-write buffer thingies
 
 	while (engine.IsActive()) {

@@ -185,10 +185,6 @@ target_compile_definitions(LREngine
     PRIVATE LRENGINE_EXPORTS
 )
 
-set_target_properties(LREngine PROPERTIES
-    WINDOWS_EXPORT_ALL_SYMBOLS ON
-)
-
 # --------------------------------------------------
 # Compile Shaders
 # --------------------------------------------------

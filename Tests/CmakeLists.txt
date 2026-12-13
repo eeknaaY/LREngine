@@ -29,6 +29,9 @@ add_custom_command(TARGET unit_tests POST_BUILD
     VERBATIM
 )
 
+get_target_property(LR_DEFS LRLibrary COMPILE_DEFINITIONS)
+message(STATUS "LRLibrary definitions: ${LR_DEFS}")
+
 target_link_libraries(unit_tests PRIVATE
     LRLibrary
     GTest::gtest_main

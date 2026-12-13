@@ -4,6 +4,7 @@
 #include "Settings.hpp"
 #include "Debug.hpp"
 #include "EventSystem/EventHandler.hpp"
+#include "Export.hpp"
 
 namespace LR::Core {
 

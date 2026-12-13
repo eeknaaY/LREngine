@@ -11,7 +11,7 @@ namespace LR {
 	class EntityManager {
 	public:
 		template <typename T> requires std::derived_from<T, Components::Component>
-		ComponentPointer<T> AddComponent(Entity& entity) {
+		T* AddComponent(Entity& entity) {
 			entity.AddComponent(ComponentRegistry::NormalizeName(typeid(T).name()));
 			entity.SetArchitectureID(m_ComponentRegistry.CalculateArchitectureID(entity));
 
@@ -25,8 +25,8 @@ namespace LR {
 		}
 
 		template <typename T> requires std::derived_from<T, Components::Component>
-		ComponentPointer<T> GetComponent(Entity& entity) {
-			return m_ComponentRegistry.GetComponent<T>(entity);
+		T* GetRawComponent(Entity& entity) {
+			return m_ComponentRegistry.GetRawComponent<T>(entity);
 		}
 
 		template <typename T> requires std::derived_from<T, Components::Component>

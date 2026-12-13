@@ -3,7 +3,6 @@
 // Forward decl.
 #include "LR/ECS/ComponentPointer.hpp"
 
-#include "LR/ECS/Events/OutOfSyncECS.hpp"
 #include "LR/Core/EventSystem/EventHandler.hpp"
 
 namespace LR {
@@ -99,7 +98,8 @@ namespace LR {
             for (int i = 0; i < moveFromData->_Storage.size(); i++) {
                 uint64_t _componentID = moveFromData->_Storage[i].ComponentID;
                 if (_componentID == changeComponentID && removingComponent) continue;
-                moveToData->SetStorageValue(_componentID, freeIndex, moveFromData->GetFromIndex(LocalArchitectureIDIndex(fromarc, _componentID), entity.GetIndex()));
+                void* dataToMove = moveFromData->GetFromIndex(LocalArchitectureIDIndex(fromarc, _componentID), entity.GetIndex());
+                moveToData->SetStorageValue(_componentID, freeIndex, dataToMove);
             }
 
             Core::Debug::Log(std::format("{}", moveFromData->_Storage.size()), "Amount of Components Moved");

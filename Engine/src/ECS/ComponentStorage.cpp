@@ -10,14 +10,17 @@ namespace LR::Components {
 	}
 
 	ComponentStorage::~ComponentStorage() {
-		free(m_Storage);
+		if (m_Storage) {
+			//free(m_Storage);
+			::LR::Core::Debug::Log(std::format("Adress: {}", m_Storage), "Freeing ComponentMemory");
+		}
 	}
 
 	void ComponentStorage::SetValue(uint64_t index, void* ptr) {
 		assert(m_Storage != nullptr);
 		assert(index < m_TotalSize / m_IndividualSize);
 
-		void* offsetPtr = static_cast<char*>(m_Storage) + index * m_IndividualSize;
+		void* offsetPtr = static_cast<std::byte*>(m_Storage) + index * m_IndividualSize;
 		memcpy(offsetPtr, ptr, m_IndividualSize);
 	}
 
@@ -29,6 +32,8 @@ namespace LR::Components {
 			free(m_Storage);
 			return;
 		}
+
+		::LR::Core::Debug::Log(std::format("Adress: {}", newPtr), "Allocating ComponentMemory");
 
 		m_Storage = newPtr;
 		m_TotalSize = totalSize;

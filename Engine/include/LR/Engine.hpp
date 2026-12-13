@@ -1,8 +1,6 @@
 #ifndef LRENGINE_HPP
 #define LRENGINE_HPP
 
-#include "Export.hpp"
-
 #include "Window.hpp"
 #include "Graphics/Renderer.hpp"
 #include "Graphics/Shader.hpp"
@@ -13,7 +11,7 @@
 
 namespace LR {
 
-class Engine {
+class LR_API Engine {
 public:
 	Engine(LR::Core::API_TYPE Type);
 	~Engine();

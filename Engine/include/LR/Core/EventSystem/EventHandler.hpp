@@ -9,9 +9,11 @@
 #include <string>
 #include <vector>
 
+#include "../Export.hpp"
+
 namespace LR::Core {
 	
-	class EventHandler {
+	class LR_API EventHandler {
 	public:
 		template <typename EventType> requires std::derived_from<EventType, Event>
 		static void Emit(EventType* data) {

@@ -8,7 +8,7 @@
 #include <unordered_map>
 
 namespace LR {
-	class SubScene {
+	class LR_API SubScene {
 	public:
 		SubScene();
 

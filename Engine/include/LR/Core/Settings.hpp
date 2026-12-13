@@ -3,6 +3,7 @@
 
 #include <stdexcept>
 
+
 namespace LR::Core {
 		enum class API_TYPE {
 			UNINITIALIZED,

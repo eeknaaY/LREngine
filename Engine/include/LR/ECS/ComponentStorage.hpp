@@ -12,6 +12,28 @@ namespace LR::Components {
 		ComponentStorage(const size_t& componentsize, const uint64_t startingAllocationCount, const uint64_t& componentID);
 		~ComponentStorage();
 
+		ComponentStorage(ComponentStorage&& other) noexcept
+			: m_Storage(other.m_Storage),
+			m_IndividualSize(other.m_IndividualSize),
+			m_TotalSize(other.m_TotalSize),
+			ComponentID(other.ComponentID)
+		{
+			other.m_Storage = nullptr;
+		}
+
+		ComponentStorage& operator=(ComponentStorage&& other) noexcept {
+			if (this != &other) {
+				m_Storage = other.m_Storage;
+				m_IndividualSize = other.m_IndividualSize;
+				m_TotalSize = other.m_TotalSize;
+				ComponentID = other.ComponentID;
+
+				other.m_Storage = nullptr;
+			}
+
+			return *this;
+		}
+
 		template <typename T> requires std::derived_from<T, Components::Component>
 		T* GetFromIndex(uint64_t index) {
 			void* ptr = static_cast<std::byte*>(m_Storage) + index * m_IndividualSize;
@@ -29,7 +51,7 @@ namespace LR::Components {
 			return std::span<T>(data, m_TotalSize / m_IndividualSize);
 		}
 
-		void SetValue(uint64_t index, void* ptr);
+		LR_API void SetValue(uint64_t index, void* ptr);
 		void AllocateMemory(size_t size);
 
 		size_t GetTotalSize() const { return m_TotalSize; }

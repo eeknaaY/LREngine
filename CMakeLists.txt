@@ -48,11 +48,14 @@ target_include_directories(LRLibrary PUBLIC
 set_target_properties(LRLibrary PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
     ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib"
-    WINDOWS_EXPORT_ALL_SYMBOLS ON
 )
+
+target_compile_definitions(LRLibrary PRIVATE LRENGINE_EXPORTS)
 
 add_subdirectory(Engine)
 add_subdirectory(Editor)
 
 enable_testing()
+message(STATUS "ABOUT TO ENTER TESTS")
 add_subdirectory(Tests)
+message(STATUS "FINISHED ENTERING TESTS")

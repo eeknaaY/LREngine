@@ -26,4 +26,6 @@ namespace LR {
 	{
 		return m_Mesh;
 	}
+
+	EntityManager GameObject::m_EntityManager{};
 }

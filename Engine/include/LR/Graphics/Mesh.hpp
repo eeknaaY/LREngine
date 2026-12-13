@@ -9,7 +9,7 @@
 
 namespace LR {
 
-	class Mesh {
+	class LR_API Mesh {
 	public:
 		Mesh();
 		Mesh(const std::vector<Vertex>& Vertices, const std::vector<uint16_t>& Indicies);
