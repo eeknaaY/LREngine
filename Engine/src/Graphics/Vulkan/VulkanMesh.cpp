@@ -9,7 +9,7 @@ namespace LR {
 
 		CreateBuffers(api);
 
-		Core::Debug::Log("Creating Mesh");
+		Core::Debug::Log("Vulkan Mesh", "Creating");
 	}
 
 	VulkanMesh::~VulkanMesh() {

@@ -33,7 +33,7 @@ namespace LR::Components {
 			return;
 		}
 
-		::LR::Core::Debug::Log(std::format("Adress: {}", newPtr), "Allocating ComponentMemory");
+		::LR::Core::Debug::Log(std::format("Adress: {}. ComponentID: {}", newPtr, ComponentID), "Allocating ComponentMemory");
 
 		m_Storage = newPtr;
 		m_TotalSize = totalSize;

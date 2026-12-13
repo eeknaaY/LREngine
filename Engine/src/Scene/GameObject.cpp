@@ -2,11 +2,11 @@
 
 namespace LR {
 	GameObject::GameObject() {
-
+		Core::Debug::Log("GameObject", "Creating");
 	}
 
 	GameObject::~GameObject() {
-
+		Core::Debug::Log("GameObject", "Deleting");
 	}
 
 	void GameObject::SetShader(const std::shared_ptr<Shader>& shader) {

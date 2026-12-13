@@ -18,8 +18,8 @@ namespace LR {
 
     class ComponentRegistry {
     public:
-        ComponentRegistry();
-        ~ComponentRegistry();
+        LR_TEST ComponentRegistry();
+        LR_TEST ~ComponentRegistry();
 
         template<typename T> requires std::derived_from<T, Components::Component>
         uint64_t GetComponentID() {
