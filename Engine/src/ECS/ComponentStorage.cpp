@@ -11,7 +11,7 @@ namespace LR::Components {
 
 	ComponentStorage::~ComponentStorage() {
 		if (m_Storage) {
-			//free(m_Storage);
+			free(m_Storage);
 			::LR::Core::Debug::Log(std::format("Adress: {}", m_Storage), "Freeing ComponentMemory");
 		}
 	}
