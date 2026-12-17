@@ -1,4 +1,12 @@
-# Vulkan
+# Features
+- Architectural ECS
+
+
+Building:
+
+```cmd
+cmake -S . -B build/windows
+```
 
 Build the tests:
 
